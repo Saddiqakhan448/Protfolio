@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ethan Clarke | Product Designer & Creative Technologist</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fafcff;
+      color: #1a1e2b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 3.8rem;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #111827, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: #2563eb;
+      border-radius: 4px;
+    }
+
+    .section {
+      padding: 5rem 0;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    /* Navbar */
+    .navbar {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.02);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #eef2f8;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: linear-gradient(130deg, #1e293b, #2563eb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1f2937;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+    .btn-resume {
+      background: #2563eb;
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .btn-resume:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 3rem 0 2rem 0;
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-badge {
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1.2rem;
+    }
+    .hero-desc {
+      font-size: 1.2rem;
+      color: #334155;
+      margin: 1.5rem 0;
+      max-width: 550px;
+    }
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s;
+      display: inline-block;
+      border: none;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px -12px rgba(37,99,235,0.4);
+    }
+    .btn-outline {
+      border: 1.5px solid #cbd5e1;
+      background: transparent;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #1e293b;
+      transition: 0.25s;
+    }
+    .btn-outline:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+      transform: translateY(-2px);
+    }
+    .hero-visual {
+      flex: 0.9;
+      background: linear-gradient(145deg, #e6edfc, #ffffff);
+      border-radius: 48px;
+      padding: 1.8rem;
+      text-align: center;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.05);
+    }
+    .avatar-icon {
+      font-size: 5.5rem;
+      color: #2563eb;
+      background: white;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      margin: 0 auto 1rem;
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
+    }
+
+    /* skills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .skill-tag {
+      background: white;
+      border: 1px solid #e2e8f0;
+      padding: 0.6rem 1.3rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .skill-tag:hover {
+      border-color: #2563eb;
+      background: #f8faff;
+      transform: translateY(-2px);
+    }
+
+    /* projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .project-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.05);
+      border: 1px solid #edf2f7;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 38px -14px rgba(0, 0, 0, 0.12);
+      border-color: #cbdffc;
+    }
+    .project-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #2563eb;
+    }
+    .project-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .tag-sm {
+      background: #f1f5f9;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #1f2937;
+    }
+    .project-link {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 0.8rem;
+    }
+
+    /* experience */
+    .exp-item {
+      background: white;
+      border-radius: 24px;
+      padding: 1.6rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #edf2f7;
+      transition: 0.2s;
+    }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .exp-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .exp-company {
+      color: #2563eb;
+      font-weight: 500;
+    }
+    .exp-date {
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+    .exp-desc {
+      color: #334155;
+      margin-top: 0.5rem;
+    }
+
+    /* contact & footer */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .contact-info p {
+      margin: 0.8rem 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .social-links a {
+      font-size: 1.6rem;
+      margin-right: 1.2rem;
+      color: #475569;
+      transition: 0.2s;
+    }
+    .social-links a:hover {
+      color: #2563eb;
+      transform: translateY(-3px);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid #eef2f8;
+      color: #5b6e8c;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cta-group {
+        justify-content: center;
+      }
+      h2:after {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 50px;
+      }
+      h2 {
+        text-align: center;
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+   <div class="logo" style="font-family: monospace; font-weight: bold;">
+  <span style="color:#2563eb;">&lt;Sadiqa</span>
+  <span style="color:#0f172a;"> /&gt;</span>
+</div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+     <a href="cv/Bibi_Sadiqa_cv.pdf" class="btn-resume" download>
+  Resume <i class="fas fa-download"></i>
+</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+      <div class="hero-content">
+        <span class="hero-badge"><i class="fas fa-code"></i> Open for work</span>
+        <h1>Hi,<br>I am a Bibi Sadiqa</h1>
+        <p class="hero-desc">
+          Full Stack Developer with a Bachelor's degree in Software Engineering. 
+          I develop both front-end and back-end systems, turning complex ideas into simple, user-friendly applications. 
+          I focus on creating efficient, reliable, and easy-to-use software while continuously improving my skills.
+        </p>
+        <div class="cta-group">
+          <a href="#work" class="btn-primary"><i class="fas fa-arrow-down"></i> See projects</a>
+          <a href="#contact" class="btn-outline"><i class="fas fa-paper-plane"></i> Let's talk</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="avatar-icon">
+          <i class="fas fa-laptop-code"></i>
+        </div>
+        <p style="font-weight: 500; margin-top: 0.5rem;">✨ design · code · innovate ✨</p>
+        <div style="display: flex; justify-content: center; gap: 0.8rem; margin-top: 0.8rem;">
+          <i class="fab fa-figma"></i> <i class="fab fa-react"></i> <i class="fab fa-vuejs"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills Section (soft skills + tech) -->
+  <div class="section">
+    <div class="container">
+      <h2>Core competencies</h2>
+      <div class="skills-grid">
+        <span class="skill-tag">UI/UX</span>
+        <span class="skill-tag">Dart (flutter)</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Visual Digrams</span>
+        <span class="skill-tag">Prototyping</span>
+        <span class="skill-tag">User Testing</span>
+        <span class="skill-tag">Design Systems</span>
+        <span class="skill-tag">HTML5/CSS3</span>
+        <span class="skill-tag">JavaScript/TS</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Python</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Projects -->
+  <div class="section" id="work">
+    <div class="container">
+      <h2>Selected projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Trade&Aid Community Based Ecommerce Platform</h3>
+          <p>Developed a full stack platform to connect community members for trading goods and providing help/services.</p>
+          <div class="project-tags">
+            <span class="tag-sm">Dart (flutter)</span>
+            <span class="tag-sm">Node.js</span>
+            <span class="tag-sm">PostgreSQL</span>
+          </div>
+          <a href="https://github.com/Saddiqakhan448/Trade-Aid.git" class="project-link" target="_blank">github link <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Ecommerce Jewelry Store</h3>
+          <p>Built an online jewelry store with product browsing, cart, and checkout features.</p>
+          <div class="project-tags">
+            <span class="tag-sm">React.js</span>
+            <span class="tag-sm">Node.js</span>
+            <span class="tag-sm">MongoDb</span>
+          </div>
+          <a href="Videos/Jewelrymernstck.mp4" class="project-link" target="_blank">Demo Video →</a>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-store"></i></div>
+          <h3>Furniture-react web app</h3>
+          <p>Developed a responsive web application for a furniture retailer, featuring product showcase, filtering, and shopping cart functionality.</p>
+          <div class="project-tags">
+            <span class="tag-sm">React.js</span>
+           
+          </div>
+          <a href="Videos/Furnitirewebapp.mp4" class="project-link" target="_blank">Demo Video →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <!-- Education & Certificates -->
+  <div class="section">
+    <div class="container">
+      <h2>Education & credentials</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+        <div style="flex:1; min-width: 200px;">
+          <i class="fas fa-graduation-cap" style="color:#2563eb; font-size: 1.8rem;"></i>
+          <h3 style="margin: 0.8rem 0 0.3rem;">Bachelors in Software Engineering</h3>
+          <p>Riphah International University · 2022 – 2026<br>Gulberg Greens, Islamabad</p>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact & Social -->
+  <div class="section" id="contact">
+    <div class="container">
+      <h2>Let’s connect</h2>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <p><i class="fas fa-envelope" style="color:#2563eb; width: 24px;"></i><a href="mailto:bibisadiqa675@gmail.com">bibisadiqa675@gmail.com</a></p>
+          <p><i class="fas fa-phone-alt" style="color:#2563eb;"></i> <a href="tel:+920072236591">+92 307 2236591</a></p>
+          <p><i class="fas fa-map-marker-alt" style="color:#2563eb;"></i> Rawalpindi, Pakistan</p>
+        </div>
+        <div class="social-links">
+          <a href="https://github.com/BibiSadiqa" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div style="background: #eff6ff; border-radius: 2rem; padding: 1.4rem; text-align: center;">
+        <p style="margin-bottom: 0.5rem;">Looking for Full Stack Developer roles where I can contribute to building efficient and user-friendly applications.</p>
+        <a href="#" class="btn-primary" style="background: #1f2937; padding: 0.5rem 1.6rem;">Download full resume (PDF)</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Bibi Sadiqa — crafted with <i class="fas fa-heart" style="color:#ef4444;"></i> for impactful design & engineering.</p>
+    <p style="margin-top: 0.5rem; font-size: 0.75rem;">All work represented is based on real industry projects. Feel free to adapt this template for your own portfolio.</p>
+  </div>
+</footer>
+
+<!-- simple smooth scroll behavior -->
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if(targetId === "#" || targetId === "") return;
+      const targetElem = document.querySelector(targetId);
+      if(targetElem) {
+        e.preventDefault();
+        targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+  // dummy resume download simulation
+  
+  const downloadBtn = document.querySelector('.btn-primary[href="cv/Bibi_Sadiqa_cv.pdf"]');
+  if(downloadBtn && downloadBtn.innerText.includes('Download full resume')) {
+    downloadBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert("📁 Your resume would be downloaded. Replace the # with actual PDF path.");
+    });
+  }
+</script>
+</body>
+</html>
